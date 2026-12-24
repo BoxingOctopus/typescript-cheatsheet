@@ -62,4 +62,6 @@ Import the repo in Vercel. It detects SvelteKit and needs no settings. Canonical
 
 [A Boxing Octopus Creative Project](https://boxingoctop.us), licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The full text is in [LICENSE](LICENSE).
 
-The TypeScript logo belongs to Microsoft and isn't covered by that license. It's used under Microsoft's [branding guidelines](https://www.typescriptlang.org/branding/). This site is unofficial and not affiliated with Microsoft.
+The code samples are the exception: they're under the [MIT License](LICENSE-MIT), so you can paste them into anything, including work projects. That covers everything in `samples/` and the code snippets shown on the pages. The text, diagrams, design and the site's own source stay CC BY-NC-SA.
+
+The TypeScript logo belongs to Microsoft and isn't covered by either license. It's used under Microsoft's [branding guidelines](https://www.typescriptlang.org/branding/). This site is unofficial and not affiliated with Microsoft.
