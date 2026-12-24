@@ -1,0 +1,16 @@
+{
+	// The settings every sample on the site is checked with: TypeScript 7 defaults,
+	// plus the two stricter flags `tsc --init` turns on.
+	"compilerOptions": {
+		"target": "esnext",
+		"module": "preserve",
+		"lib": ["esnext", "dom"],
+		"types": [],
+		"moduleDetection": "force",
+		"noUncheckedIndexedAccess": true,
+		"exactOptionalPropertyTypes": true,
+		"allowImportingTsExtensions": true,
+		"noEmit": true
+	},
+	"include": ["**/*.ts"]
+}

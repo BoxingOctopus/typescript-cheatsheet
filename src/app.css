@@ -1,0 +1,223 @@
+/* Tailwind CSS v4 + Flowbite Svelte, drawn as a technical drawing: blue ink on drafting film
+   in light mode, a real blueprint in dark mode. Errors are the reviewer's red pencil. */
+@import 'tailwindcss';
+@source '../node_modules/flowbite-svelte/dist';
+
+@import '@fontsource/barlow/latin-400.css';
+@import '@fontsource/barlow/latin-500.css';
+@import '@fontsource/barlow/latin-600.css';
+@import '@fontsource/barlow-semi-condensed/latin-600.css';
+@import '@fontsource/barlow-semi-condensed/latin-700.css';
+@import '@fontsource/cascadia-code/latin-400.css';
+@import '@fontsource/cascadia-code/latin-600.css';
+
+/* Dark mode follows the theme toggle (data-theme on <html>), or the system setting when no
+   choice is saved. Flowbite's dark: classes use this too. */
+@custom-variant dark {
+	&:where([data-theme='dark'], [data-theme='dark'] *) {
+		@slot;
+	}
+	@media (prefers-color-scheme: dark) {
+		&:where(:root:not([data-theme='light']), :root:not([data-theme='light']) *) {
+			@slot;
+		}
+	}
+}
+
+/* Flowbite builds every component from white, gray and primary, so those are remapped here:
+   the gray ramp runs from drafting film to blueprint, and primary is TypeScript's own blue. */
+@theme {
+	--font-sans: 'Barlow', 'Segoe UI', system-ui, sans-serif;
+	--font-display: 'Barlow Semi Condensed', 'Barlow', 'Arial Narrow', sans-serif;
+	--font-mono: 'Cascadia Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+	--color-white: #fbfdff;
+	--color-gray-50: #f6f9fc;
+	--color-gray-100: #e9f0f7;
+	--color-gray-200: #c5d5e6;
+	--color-gray-300: #a9bfd6;
+	--color-gray-400: #a5c0dc;
+	--color-gray-500: #4d6782;
+	--color-gray-600: #2f5a84;
+	--color-gray-700: #2b567f;
+	--color-gray-800: #163c61;
+	--color-gray-900: #10304f;
+	--color-gray-950: #0b2540;
+
+	--color-primary-50: #eef5fc;
+	--color-primary-100: #d8e8f8;
+	--color-primary-200: #b5d3f1;
+	--color-primary-300: #9ccbfa;
+	--color-primary-400: #8ec5ff;
+	--color-primary-500: #3178c6;
+	--color-primary-600: #2768ae;
+	--color-primary-700: #235a97;
+	--color-primary-800: #1c4a7d;
+	--color-primary-900: #143658;
+}
+
+/* Theme-aware tokens as utilities: bg-page, bg-surface, text-fg, text-muted, border-rule … */
+@theme inline {
+	--color-page: var(--bg);
+	--color-surface: var(--surface);
+	--color-fg: var(--fg);
+	--color-muted: var(--muted);
+	--color-rule: var(--rule);
+	--color-accent: var(--accent);
+	--color-code: var(--code-bg);
+	--color-warn: var(--red);
+	--color-warn-bg: var(--red-bg);
+}
+
+:root {
+	--bg: #f1f5fa;
+	--surface: #fbfdff;
+	--fg: #102a48;
+	--muted: #4a637e;
+	--rule: #c5d5e6;
+	--accent: #235a97;
+	--code-bg: #e6eef6;
+	--grid: rgb(49 120 198 / 0.1);
+	--type-bg: rgb(49 120 198 / 0.15);
+	--red: #b3261e;
+	--red-bg: #fbe9e6;
+
+	--hl-foreground: var(--fg);
+	--hl-token-keyword: #7a3e9d;
+	--hl-token-string: #1b6b45;
+	--hl-token-string-expression: #1b6b45;
+	--hl-token-constant: #96510a;
+	--hl-token-function: #1f5fa8;
+	--hl-token-comment: #5b7088;
+	--hl-token-punctuation: #435c77;
+	--hl-token-parameter: var(--fg);
+}
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme='light']) {
+		color-scheme: dark;
+		--bg: #10304f; --surface: #163c61; --fg: #ecf4fc; --muted: #a5c0dc; --rule: #2b567f; --accent: #9ccbfa;
+		--code-bg: #0b2540; --grid: rgb(156 203 250 / 0.09); --type-bg: rgb(156 203 250 / 0.2); --red: #ffab9a; --red-bg: #45283a;
+		--hl-token-keyword: #d9b8ff; --hl-token-string: #a5e3b9; --hl-token-string-expression: #a5e3b9; --hl-token-constant: #ffd08a;
+		--hl-token-function: #9ccbfa; --hl-token-comment: #8fabc7; --hl-token-punctuation: #b5cbe1;
+	}
+}
+:root[data-theme='dark'] {
+	color-scheme: dark;
+	--bg: #10304f; --surface: #163c61; --fg: #ecf4fc; --muted: #a5c0dc; --rule: #2b567f; --accent: #9ccbfa;
+	--code-bg: #0b2540; --grid: rgb(156 203 250 / 0.09); --type-bg: rgb(156 203 250 / 0.2); --red: #ffab9a; --red-bg: #45283a;
+	--hl-token-keyword: #d9b8ff; --hl-token-string: #a5e3b9; --hl-token-string-expression: #a5e3b9; --hl-token-constant: #ffd08a;
+	--hl-token-function: #9ccbfa; --hl-token-comment: #8fabc7; --hl-token-punctuation: #b5cbe1;
+}
+
+@layer base {
+	html { color-scheme: light; scroll-behavior: smooth; }
+	[hidden] { display: none !important; }
+	body {
+		background: var(--bg); color: var(--fg);
+		font-family: var(--font-sans); font-size: 16px; line-height: 1.55;
+		padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+		padding-bottom: 48px;
+	}
+	h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+	h1 { font-weight: 700; font-size: clamp(40px, 6.4vw, 68px); line-height: 0.98; letter-spacing: -0.015em; }
+	h2 { font-weight: 700; font-size: 28px; line-height: 1.15; }
+	h3 { font-weight: 600; font-size: 19px; line-height: 1.25; }
+	p { max-width: 70ch; }
+	a { color: var(--accent); text-underline-offset: 3px; }
+	a:not([class]) { text-decoration: underline; }
+	code, kbd, pre { font-family: var(--font-mono); }
+	/* Code should look like what you type: no joined-up === or =>. */
+	code, kbd, pre, svg text { font-variant-ligatures: none; }
+	:not(pre) > code { font-size: 0.86em; background: var(--code-bg); padding: 1px 5px; border-radius: 2px; overflow-wrap: anywhere; }
+	:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+	@media (prefers-reduced-motion: reduce) {
+		*, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+	}
+}
+
+@layer components {
+	.wrap { max-width: 1160px; margin: 0 auto; }
+	.lede { color: var(--muted); font-size: 18px; max-width: 58ch; }
+	.sheet-grid { background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; }
+
+	/* Search and section links stick together (components/StickyBar.svelte). */
+	.sticky-bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--rule); padding-top: env(safe-area-inset-top, 0px); }
+	.toc { display: flex; flex-wrap: wrap; gap: 6px; padding-block: 10px; }
+	@media (max-width: 640px) {
+		.sticky-bar .toc { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+	}
+
+	section { padding-top: 52px; display: grid; gap: 18px; scroll-margin-top: calc(var(--sticky-h, 110px) - 24px); }
+	section > * { min-width: 0; }
+	.intro { color: var(--muted); }
+	/* A dimension line: the rule after each section heading ends in a tick, as on a drawing. */
+	.dimension { display: flex; align-items: center; gap: 16px; }
+	.dimension::after { content: ''; flex: 1; height: 11px; border-inline: 1px solid var(--accent); background: linear-gradient(var(--accent), var(--accent)) center / 100% 1px no-repeat; opacity: 0.55; }
+
+	.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr)); gap: 32px 28px; align-items: start; }
+	.cards > * { min-width: 0; }
+	/* An odd card at the end takes the whole row instead of leaving a hole. */
+	.cards > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+	.empty { color: var(--muted); padding-block: 40px; }
+
+	/* Code: built by vite/samples.ts */
+	.code { margin: 0; overflow-x: auto; padding: 12px 0 14px; font-size: 13px; line-height: 1.65; tab-size: 2; }
+	@media (max-width: 640px) { .code { font-size: 12px; } }
+	.code code { display: block; width: max-content; min-width: 100%; }
+	.code .line { display: block; padding-inline: 14px; white-space: pre; }
+	.code i { font-style: normal; }
+	.code .bad { text-decoration: underline wavy var(--red); text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-skip-ink: none; }
+	/* What the compiler says: the type of the thing above, or the error for the line above.
+	   Sticky and sized to the block, so a long message wraps instead of widening the code. */
+	.code .hint, .code .problem { display: block; position: sticky; left: 0; width: var(--code-w, 100%); padding-inline: 14px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; line-height: 1.5; }
+	.code .hint b { display: block; width: fit-content; max-width: calc(100% - min(var(--col) * 1ch, 40%)); margin: 0 0 5px min(calc(var(--col) * 1.083ch), 40%); padding: 2px 8px; font-weight: 400; color: var(--accent); border: 1px solid var(--rule); border-left: 2px solid var(--accent); background: var(--surface); }
+	.code .problem { margin: 1px 0 6px; padding-block: 3px; color: var(--red); background: var(--red-bg); }
+	.code .problem b, .code .problem a { font-weight: 600; margin-right: 4px; color: inherit; }
+
+	/* Erase types: previewed on hover, then the type annotations fold away. */
+	.code .t { transition: font-size 0.35s ease, background-color 0.2s; }
+	.show-types .code .t { background: var(--type-bg); }
+	.erased .code .t { font-size: 0; }
+	.erased .code .gone, .erased .code .hint, .erased .code .problem { display: none; }
+	.erased .code .bad { text-decoration: none; }
+
+	.k-keyword { color: var(--hl-token-keyword); }
+	.k-string, .k-string-expression { color: var(--hl-token-string); }
+	.k-constant { color: var(--hl-token-constant); }
+	.k-function { color: var(--hl-token-function); }
+	.k-comment { color: var(--hl-token-comment); }
+	.k-punctuation { color: var(--hl-token-punctuation); }
+
+	/* Tables stack on phones instead of scrolling. */
+	.data-table td { vertical-align: top; }
+	.data-table code { background: none; padding: 0; }
+	.data-table td:first-child code { font-weight: 600; }
+	@media (min-width: 721px) { .data-table td:first-child code { white-space: nowrap; } }
+	@media (max-width: 720px) {
+		.data-table table, .data-table tbody, .data-table tr, .data-table td { display: block; width: auto; }
+		.data-table thead { display: none; }
+		.data-table td { padding-block: 2px !important; }
+		.data-table tr { padding-block: 10px; }
+		.data-table td:nth-child(n + 3)::before { content: attr(data-label) ': '; color: var(--muted); font-size: 13px; }
+	}
+
+	/* Diagrams (src/lib/diagrams) */
+	.figure { border: 1px solid var(--rule); background-color: var(--surface); }
+	.figure svg { display: block; width: 100%; height: auto; }
+	.figure figcaption { border-top: 1px solid var(--rule); padding: 10px 16px; font-size: 14.5px; color: var(--muted); }
+	.d-box { fill: var(--bg); stroke: var(--accent); stroke-width: 1.5; }
+	.d-box.solid { fill: #3178c6; stroke: #3178c6; }
+	.d-box.dashed { stroke-dasharray: 5 4; }
+	.d-box.red { stroke: var(--red); fill: var(--red-bg); }
+	.d-line { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+	.d-line.red { stroke: var(--red); }
+	.d-line.dashed { stroke-dasharray: 5 4; }
+	.d-head { fill: var(--accent); }
+	.d-text { fill: var(--fg); font: 600 16px var(--font-display); }
+	.d-code { fill: var(--fg); font: 400 13px var(--font-mono); }
+	.d-note { fill: var(--muted); font: 400 14px var(--font-sans); }
+	.d-text, .d-code, .d-note { font-variant-ligatures: none; }
+	.d-text.on, .d-code.on, .d-note.on { fill: #fff; }
+	.d-red { fill: var(--red); }
+	.d-mid { text-anchor: middle; }
+}

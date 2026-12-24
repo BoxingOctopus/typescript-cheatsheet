@@ -1,0 +1,12 @@
+// @title Each package: packages/api/tsconfig.json
+// @note `composite` is required for anything another project refers to.
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": ["src"],
+  "references": [{ "path": "../shared" }]
+}

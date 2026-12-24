@@ -1,0 +1,10 @@
+// @title The root: tsconfig.json
+// @note No files of its own. It lists the projects for `tsc --build`.
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/shared" },
+    { "path": "./packages/api" },
+    { "path": "./packages/web" }
+  ]
+}

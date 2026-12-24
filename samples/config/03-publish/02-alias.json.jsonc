@@ -1,0 +1,9 @@
+// @title Path aliases without paths
+// @note `imports` in package.json works in Node, bundlers and TypeScript alike. A bare `#/` prefix needs TypeScript 6 or later.
+{
+  "type": "module",
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  }
+}
+// import { load } from '#lib/load.ts';

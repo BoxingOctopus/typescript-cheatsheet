@@ -1,0 +1,13 @@
+// @title Moving a JavaScript project over
+// @note Let both live side by side, rename files one at a time, and turn `strict` back on when you can.
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": false,              // or // @ts-check per file
+    "strict": false,
+    "strictNullChecks": true,      // the one worth having early
+    "module": "preserve",
+    "noEmit": true
+  },
+  "include": ["src"]
+}

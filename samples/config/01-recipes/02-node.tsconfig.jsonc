@@ -1,0 +1,15 @@
+// @title Node running .ts files directly
+// @note Works in Node 22.18 and later with no build step. Node ignores this file and never checks types, so run `tsc` in CI.
+{
+  "compilerOptions": {
+    "target": "esnext",
+    "module": "nodenext",
+    "types": ["node"],
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,    // no enums, no parameter properties
+    "verbatimModuleSyntax": true,  // write "import type"
+    "noUncheckedIndexedAccess": true
+  },
+  "include": ["src"]
+}

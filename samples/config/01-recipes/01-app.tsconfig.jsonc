@@ -1,0 +1,16 @@
+// @title App built by Vite, esbuild or similar
+// @note The bundler writes the JavaScript. TypeScript only checks.
+{
+  "compilerOptions": {
+    "target": "es2025",
+    "lib": ["es2025", "dom"],
+    "module": "preserve",          // implies bundler resolution
+    "types": ["vite/client"],
+    "jsx": "react-jsx",
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "noUncheckedIndexedAccess": true
+  },
+  "include": ["src"]
+}

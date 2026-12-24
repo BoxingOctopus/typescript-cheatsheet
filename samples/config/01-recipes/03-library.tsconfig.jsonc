@@ -1,0 +1,17 @@
+// @title Library for npm
+// @note Ship `.js` with `.d.ts` beside it. Declaration maps let "Go to definition" land in your source.
+{
+  "compilerOptions": {
+    "target": "es2023",
+    "lib": ["es2023"],
+    "module": "nodenext",
+    "rootDir": "src",
+    "outDir": "dist",
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "isolatedDeclarations": true,  // annotate your exports
+    "verbatimModuleSyntax": true
+  },
+  "include": ["src"]
+}

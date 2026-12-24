@@ -1,0 +1,1119 @@
+{
+	"cheatsheet/01-basics/01-annotations.ts": {
+		"types": [
+			{
+				"line": 1,
+				"col": 4,
+				"text": "host: string"
+			},
+			{
+				"line": 2,
+				"col": 6,
+				"text": "port: 5432"
+			}
+		],
+		"errors": [
+			{
+				"line": 4,
+				"start": 0,
+				"end": 7,
+				"code": 2322,
+				"message": "Type 'string' is not assignable to type 'number'."
+			}
+		]
+	},
+	"cheatsheet/01-basics/03-arrays.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 10,
+				"start": 7,
+				"end": 11,
+				"code": 2339,
+				"message": "Property 'push' does not exist on type 'readonly string[]'."
+			}
+		]
+	},
+	"cheatsheet/01-basics/04-special.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 4,
+				"start": 0,
+				"end": 6,
+				"code": 18046,
+				"message": "'strict' is of type 'unknown'."
+			}
+		]
+	},
+	"cheatsheet/01-basics/05-as-const.ts": {
+		"types": [
+			{
+				"line": 0,
+				"col": 6,
+				"text": "loose: { method: string; codes: number[]; }"
+			},
+			{
+				"line": 1,
+				"col": 6,
+				"text": "exact: { readonly method: 'GET'; readonly codes: readonly [200, 204]; }"
+			}
+		],
+		"errors": []
+	},
+	"cheatsheet/01-basics/06-satisfies.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 9,
+				"start": 8,
+				"end": 14,
+				"code": 2551,
+				"message": "Property 'akcent' does not exist on type '{ accent: string; ink: [number, number, number]; }'. Did you mean 'accent'?"
+			}
+		]
+	},
+	"cheatsheet/02-objects/02-optional.ts": {
+		"types": [
+			{
+				"line": 10,
+				"col": 6,
+				"text": "ms: number"
+			}
+		],
+		"errors": [
+			{
+				"line": 6,
+				"start": 8,
+				"end": 11,
+				"code": 2540,
+				"message": "Cannot assign to 'url' because it is a read-only property."
+			},
+			{
+				"line": 7,
+				"start": 0,
+				"end": 15,
+				"code": 2412,
+				"message": "Type 'undefined' is not assignable to type 'number' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the type of the target."
+			}
+		]
+	},
+	"cheatsheet/02-objects/03-index.ts": {
+		"types": [
+			{
+				"line": 6,
+				"col": 6,
+				"text": "grace: number | undefined"
+			}
+		],
+		"errors": [
+			{
+				"line": 7,
+				"start": 0,
+				"end": 5,
+				"code": 18048,
+				"message": "'grace' is possibly 'undefined'."
+			}
+		]
+	},
+	"cheatsheet/02-objects/04-structural.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 7,
+				"start": 21,
+				"end": 25,
+				"code": 2353,
+				"message": "Object literal may only specify known properties, and 'legs' does not exist in type 'Named'."
+			}
+		]
+	},
+	"cheatsheet/03-unions/01-literals.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 6,
+				"start": 6,
+				"end": 14,
+				"code": 2345,
+				"message": "Argument of type '\"middle\"' is not assignable to parameter of type 'Align'."
+			}
+		]
+	},
+	"cheatsheet/03-unions/03-common.ts": {
+		"types": [
+			{
+				"line": 5,
+				"col": 6,
+				"text": "list: string[]"
+			}
+		],
+		"errors": [
+			{
+				"line": 3,
+				"start": 6,
+				"end": 17,
+				"code": 2339,
+				"message": "Property 'toUpperCase' does not exist on type 'string | string[]'.\n  Property 'toUpperCase' does not exist on type 'string[]'."
+			}
+		]
+	},
+	"cheatsheet/04-narrowing/01-guards.ts": {
+		"types": [
+			{
+				"line": 5,
+				"col": 9,
+				"text": "x: number"
+			}
+		],
+		"errors": []
+	},
+	"cheatsheet/04-narrowing/02-predicates.ts": {
+		"types": [
+			{
+				"line": 8,
+				"col": 6,
+				"text": "clean: number[]"
+			}
+		],
+		"errors": []
+	},
+	"cheatsheet/04-narrowing/03-asserts.ts": {
+		"types": [
+			{
+				"line": 4,
+				"col": 6,
+				"text": "form: HTMLFormElement | null"
+			},
+			{
+				"line": 6,
+				"col": 2,
+				"text": "form: HTMLFormElement"
+			}
+		],
+		"errors": []
+	},
+	"cheatsheet/04-narrowing/04-exhaustive.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 10,
+				"start": 12,
+				"end": 18,
+				"code": 2322,
+				"message": "Type '{ kind: \"line\"; length: number; }' is not assignable to type 'never'."
+			}
+		]
+	},
+	"cheatsheet/05-functions/02-function-types.ts": {
+		"types": [
+			{
+				"line": 9,
+				"col": 21,
+				"text": "fruit: string"
+			}
+		],
+		"errors": []
+	},
+	"cheatsheet/05-functions/03-overloads.ts": {
+		"types": [
+			{
+				"line": 11,
+				"col": 6,
+				"text": "a: object"
+			},
+			{
+				"line": 12,
+				"col": 6,
+				"text": "b: object | null"
+			}
+		],
+		"errors": []
+	},
+	"cheatsheet/05-functions/04-this.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 8,
+				"start": 0,
+				"end": 6,
+				"code": 2684,
+				"message": "The 'this' context of type 'void' is not assignable to method's 'this' of type 'Counter'."
+			}
+		]
+	},
+	"cheatsheet/06-generics/01-first.ts": {
+		"types": [
+			{
+				"line": 4,
+				"col": 6,
+				"text": "n: number | undefined"
+			},
+			{
+				"line": 5,
+				"col": 6,
+				"text": "s: string | undefined"
+			},
+			{
+				"line": 6,
+				"col": 6,
+				"text": "none: Date | undefined"
+			}
+		],
+		"errors": []
+	},
+	"cheatsheet/06-generics/02-constraints.ts": {
+		"types": [
+			{
+				"line": 5,
+				"col": 6,
+				"text": "names: string[]"
+			}
+		],
+		"errors": [
+			{
+				"line": 6,
+				"start": 13,
+				"end": 19,
+				"code": 2345,
+				"message": "Argument of type '\"nmae\"' is not assignable to parameter of type '\"id\" | \"name\"'."
+			}
+		]
+	},
+	"cheatsheet/06-generics/03-types.ts": {
+		"types": [
+			{
+				"line": 12,
+				"col": 6,
+				"text": "page: Page<number, string> | undefined"
+			}
+		],
+		"errors": []
+	},
+	"cheatsheet/06-generics/04-const.ts": {
+		"types": [
+			{
+				"line": 4,
+				"col": 6,
+				"text": "site: readonly ['/', '/about', '/blog']"
+			},
+			{
+				"line": 5,
+				"col": 5,
+				"text": "Path: '/' | '/about' | '/blog'"
+			}
+		],
+		"errors": []
+	},
+	"cheatsheet/07-classes/01-members.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 17,
+				"start": 14,
+				"end": 19,
+				"code": 2341,
+				"message": "Property 'notes' is private and only accessible within class 'Account'."
+			}
+		]
+	},
+	"cheatsheet/07-classes/02-abstract.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 13,
+				"start": 0,
+				"end": 12,
+				"code": 2511,
+				"message": "Cannot create an instance of an abstract class."
+			}
+		]
+	},
+	"cheatsheet/07-classes/03-enums.ts": {
+		"types": [
+			{
+				"line": 1,
+				"col": 6,
+				"text": "Info: Level.Info"
+			},
+			{
+				"line": 4,
+				"col": 5,
+				"text": "LogLevel: 0 | 1 | 2"
+			}
+		],
+		"errors": []
+	},
+	"cheatsheet/08-modules/01-imports.ts": {
+		"types": [
+			{
+				"line": 7,
+				"col": 5,
+				"text": "Theme: 'dark' | 'light'"
+			}
+		],
+		"errors": []
+	},
+	"cheatsheet/08-modules/03-assertions.ts": {
+		"types": [
+			{
+				"line": 3,
+				"col": 6,
+				"text": "maybe: 'b' | undefined"
+			}
+		],
+		"errors": [
+			{
+				"line": 6,
+				"start": 10,
+				"end": 26,
+				"code": 2352,
+				"message": "Conversion of type 'string' to type 'number' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first."
+			}
+		]
+	},
+	"cheatsheet/09-async/01-promises.ts": {
+		"types": [
+			{
+				"line": 8,
+				"col": 6,
+				"text": "pair: [Repo, number]"
+			}
+		],
+		"errors": []
+	},
+	"cheatsheet/09-async/02-errors.ts": {
+		"types": [
+			{
+				"line": 2,
+				"col": 9,
+				"text": "error: unknown"
+			}
+		],
+		"errors": [
+			{
+				"line": 3,
+				"start": 2,
+				"end": 7,
+				"code": 18046,
+				"message": "'error' is of type 'unknown'."
+			}
+		]
+	},
+	"cheatsheet/09-async/04-generators.ts": {
+		"types": [
+			{
+				"line": 4,
+				"col": 6,
+				"text": "batch: string[]"
+			}
+		],
+		"errors": []
+	},
+	"errors/01-assign/2322.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 2,
+				"start": 39,
+				"end": 43,
+				"code": 2322,
+				"message": "Type 'string' is not assignable to type 'boolean'."
+			}
+		]
+	},
+	"errors/01-assign/2345.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 3,
+				"start": 5,
+				"end": 12,
+				"code": 2345,
+				"message": "Argument of type '{ method: string; }' is not assignable to parameter of type '{ method: \"GET\" | \"POST\"; }'.\n  Types of property 'method' are incompatible.\n    Type 'string' is not assignable to type '\"GET\" | \"POST\"'."
+			}
+		]
+	},
+	"errors/01-assign/2353.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 3,
+				"start": 19,
+				"end": 27,
+				"code": 2561,
+				"message": "Object literal may only specify known properties, but 'recursve' does not exist in type 'Options'. Did you mean to write 'recursive'?"
+			},
+			{
+				"line": 4,
+				"start": 19,
+				"end": 24,
+				"code": 2353,
+				"message": "Object literal may only specify known properties, and 'force' does not exist in type 'Options'."
+			}
+		]
+	},
+	"errors/01-assign/2375.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 3,
+				"start": 6,
+				"end": 11,
+				"code": 2375,
+				"message": "Type '{ page: number | undefined; }' is not assignable to type 'Query' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.\n  Types of property 'page' are incompatible.\n    Type 'number | undefined' is not assignable to type 'number'.\n      Type 'undefined' is not assignable to type 'number'."
+			}
+		]
+	},
+	"errors/01-assign/2741.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 2,
+				"start": 6,
+				"end": 11,
+				"code": 2741,
+				"message": "Property 'pages' is missing in type '{ title: string; }' but required in type 'Book'."
+			}
+		]
+	},
+	"errors/01-assign/4104.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 3,
+				"start": 6,
+				"end": 10,
+				"code": 4104,
+				"message": "The type 'readonly [\"Mon\", \"Tue\"]' is 'readonly' and cannot be assigned to the mutable type 'string[]'."
+			},
+			{
+				"line": 5,
+				"start": 6,
+				"end": 10,
+				"code": 4104,
+				"message": "The type 'readonly [\"Mon\", \"Tue\"]' is 'readonly' and cannot be assigned to the mutable type 'string[]'."
+			}
+		]
+	},
+	"errors/02-access/18046.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 1,
+				"start": 9,
+				"end": 14,
+				"code": 18046,
+				"message": "'error' is of type 'unknown'."
+			}
+		]
+	},
+	"errors/02-access/18047.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 1,
+				"start": 0,
+				"end": 6,
+				"code": 18047,
+				"message": "'button' is possibly 'null'."
+			},
+			{
+				"line": 8,
+				"start": 0,
+				"end": 5,
+				"code": 18048,
+				"message": "'first' is possibly 'undefined'."
+			}
+		]
+	},
+	"errors/02-access/2339.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 3,
+				"start": 6,
+				"end": 10,
+				"code": 2339,
+				"message": "Property 'body' does not exist on type 'Reply'.\n  Property 'body' does not exist on type '{ ok: false; status: number; }'."
+			}
+		]
+	},
+	"errors/02-access/7053.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 3,
+				"start": 0,
+				"end": 13,
+				"code": 7053,
+				"message": "Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ tea: number; coffee: number; }'.\n  No index signature with a parameter of type 'string' was found on type '{ tea: number; coffee: number; }'."
+			}
+		]
+	},
+	"errors/03-declare/2304.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 0,
+				"start": 13,
+				"end": 20,
+				"code": 2591,
+				"message": "Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig."
+			},
+			{
+				"line": 5,
+				"start": 0,
+				"end": 5,
+				"code": 2304,
+				"message": "Cannot find name 'total'."
+			}
+		]
+	},
+	"errors/03-declare/2307.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 0,
+				"start": 22,
+				"end": 33,
+				"code": 2307,
+				"message": "Cannot find module 'chart-kit' or its corresponding type declarations."
+			},
+			{
+				"line": 1,
+				"start": 30,
+				"end": 44,
+				"code": 2307,
+				"message": "Cannot find module './setings.ts' or its corresponding type declarations."
+			}
+		]
+	},
+	"errors/03-declare/2564.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 1,
+				"start": 2,
+				"end": 6,
+				"code": 2564,
+				"message": "Property 'name' has no initializer and is not definitely assigned in the constructor."
+			}
+		]
+	},
+	"errors/03-declare/7006.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 0,
+				"start": 15,
+				"end": 19,
+				"code": 7006,
+				"message": "Parameter 'text' implicitly has an 'any' type."
+			}
+		]
+	},
+	"errors/04-logic/2367.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 3,
+				"start": 4,
+				"end": 21,
+				"code": 2367,
+				"message": "This comparison appears to be unintentional because the types 'Status' and '\"done\"' have no overlap."
+			}
+		]
+	},
+	"errors/04-logic/2589.ts": {
+		"types": [
+			{
+				"line": 3,
+				"col": 5,
+				"text": "Three: 3"
+			}
+		],
+		"errors": [
+			{
+				"line": 4,
+				"start": 13,
+				"end": 22,
+				"code": 2589,
+				"message": "Type instantiation is excessively deep and possibly infinite."
+			}
+		]
+	},
+	"errors/04-logic/2801.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 4,
+				"start": 4,
+				"end": 13,
+				"code": 2801,
+				"message": "This condition will always return true since this 'Promise<boolean>' is always defined."
+			}
+		]
+	},
+	"home/01-hero/01-hero.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 11,
+				"start": 31,
+				"end": 37,
+				"code": 2322,
+				"message": "Type 'string' is not assignable to type 'number'."
+			}
+		]
+	},
+	"recipes/01-model/01-brand.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 9,
+				"start": 9,
+				"end": 22,
+				"code": 2345,
+				"message": "Argument of type 'UserId' is not assignable to parameter of type 'OrderId'.\n  Type 'UserId' is not assignable to type '{ readonly [brand]: \"OrderId\"; }'.\n    Types of property '[brand]' are incompatible.\n      Type '\"UserId\"' is not assignable to type '\"OrderId\"'."
+			}
+		]
+	},
+	"recipes/01-model/02-impossible.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 12,
+				"start": 47,
+				"end": 51,
+				"code": 2353,
+				"message": "Object literal may only specify known properties, and 'data' does not exist in type '{ status: \"loading\"; startedAt: number; }'."
+			}
+		]
+	},
+	"recipes/01-model/03-one-of.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 9,
+				"start": 5,
+				"end": 49,
+				"code": 2345,
+				"message": "Argument of type '{ url: string; path: string; }' is not assignable to parameter of type 'Target'.\n  Types of property 'path' are incompatible.\n    Type 'string' is not assignable to type 'undefined'."
+			}
+		]
+	},
+	"recipes/01-model/04-machine.ts": {
+		"types": [
+			{
+				"line": 14,
+				"col": 6,
+				"text": "next: 'running'"
+			}
+		],
+		"errors": [
+			{
+				"line": 15,
+				"start": 13,
+				"end": 20,
+				"code": 2345,
+				"message": "Argument of type '\"pause\"' is not assignable to parameter of type '\"start\"'."
+			}
+		]
+	},
+	"recipes/02-edges/02-schema.ts": {
+		"types": [
+			{
+				"line": 15,
+				"col": 5,
+				"text": "User: { id: number; name: string; }"
+			}
+		],
+		"errors": []
+	},
+	"recipes/02-edges/03-result.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 12,
+				"start": 5,
+				"end": 10,
+				"code": 2339,
+				"message": "Property 'value' does not exist on type 'Result<number, string>'.\n  Property 'value' does not exist on type '{ ok: false; error: string; }'."
+			}
+		]
+	},
+	"recipes/02-edges/04-env.ts": {
+		"types": [
+			{
+				"line": 10,
+				"col": 6,
+				"text": "env: { API_KEY: string; DATABASE_URL: string; }"
+			}
+		],
+		"errors": []
+	},
+	"recipes/03-apis/01-emitter.ts": {
+		"types": [
+			{
+				"line": 13,
+				"col": 17,
+				"text": "e: { id: number; }"
+			}
+		],
+		"errors": [
+			{
+				"line": 14,
+				"start": 20,
+				"end": 22,
+				"code": 2322,
+				"message": "Type 'string' is not assignable to type 'number'."
+			}
+		]
+	},
+	"recipes/03-apis/02-by-option.ts": {
+		"types": [
+			{
+				"line": 11,
+				"col": 6,
+				"text": "words: string"
+			},
+			{
+				"line": 12,
+				"col": 6,
+				"text": "image: Uint8Array<ArrayBufferLike>"
+			}
+		],
+		"errors": []
+	},
+	"recipes/03-apis/03-object-keys.ts": {
+		"types": [
+			{
+				"line": 2,
+				"col": 6,
+				"text": "loose: string[]"
+			}
+		],
+		"errors": []
+	},
+	"recipes/03-apis/04-no-infer.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 6,
+				"start": 23,
+				"end": 29,
+				"code": 2345,
+				"message": "Argument of type '\"blue\"' is not assignable to parameter of type '\"green\" | \"red\"'."
+			}
+		]
+	},
+	"recipes/03-apis/05-exhaustive-map.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 5,
+				"start": 2,
+				"end": 11,
+				"code": 2741,
+				"message": "Property 'archived' is missing in type '{ draft: string; live: string; }' but required in type 'Record<Status, string>'."
+			}
+		]
+	},
+	"recipes/03-apis/06-group.ts": {
+		"types": [
+			{
+				"line": 9,
+				"col": 18,
+				"text": "team: 'core' | 'docs' | undefined"
+			}
+		],
+		"errors": []
+	},
+	"types/01-lookup/01-keyof.ts": {
+		"types": [
+			{
+				"line": 2,
+				"col": 5,
+				"text": "Key: 'admin' | 'id' | 'name'"
+			}
+		],
+		"errors": []
+	},
+	"types/01-lookup/02-typeof.ts": {
+		"types": [
+			{
+				"line": 2,
+				"col": 5,
+				"text": "Settings: { theme: string; size: number; wrap: boolean; }"
+			},
+			{
+				"line": 3,
+				"col": 5,
+				"text": "Setting: 'size' | 'theme' | 'wrap'"
+			}
+		],
+		"errors": []
+	},
+	"types/01-lookup/03-indexed.ts": {
+		"types": [
+			{
+				"line": 5,
+				"col": 5,
+				"text": "Line: { sku: string; qty: number; }"
+			},
+			{
+				"line": 6,
+				"col": 5,
+				"text": "Sku: string"
+			},
+			{
+				"line": 9,
+				"col": 5,
+				"text": "Size: 'L' | 'M' | 'S'"
+			}
+		],
+		"errors": []
+	},
+	"types/03-mapped/01-basic.ts": {
+		"types": [
+			{
+				"line": 5,
+				"col": 5,
+				"text": "Draft: { id: number | null; name: string | null; }"
+			},
+			{
+				"line": 6,
+				"col": 5,
+				"text": "Touched: { id: boolean; name: boolean; }"
+			}
+		],
+		"errors": []
+	},
+	"types/03-mapped/02-modifiers.ts": {
+		"types": [
+			{
+				"line": 5,
+				"col": 5,
+				"text": "A: { url: string; retries?: number; }"
+			},
+			{
+				"line": 6,
+				"col": 5,
+				"text": "B: { readonly url: string; retries: number; }"
+			}
+		],
+		"errors": []
+	},
+	"types/03-mapped/03-remap.ts": {
+		"types": [
+			{
+				"line": 9,
+				"col": 5,
+				"text": "G: { getId: () => number; getName: () => string; }"
+			},
+			{
+				"line": 10,
+				"col": 5,
+				"text": "D: { id: number; name: string; }"
+			}
+		],
+		"errors": []
+	},
+	"types/04-conditional/01-basic.ts": {
+		"types": [
+			{
+				"line": 2,
+				"col": 5,
+				"text": "Yes: true"
+			},
+			{
+				"line": 3,
+				"col": 5,
+				"text": "No: false"
+			},
+			{
+				"line": 6,
+				"col": 5,
+				"text": "Item: string"
+			}
+		],
+		"errors": []
+	},
+	"types/04-conditional/02-infer.ts": {
+		"types": [
+			{
+				"line": 4,
+				"col": 5,
+				"text": "A: Date"
+			},
+			{
+				"line": 5,
+				"col": 5,
+				"text": "B: MouseEvent"
+			},
+			{
+				"line": 6,
+				"col": 5,
+				"text": "C: number"
+			}
+		],
+		"errors": []
+	},
+	"types/04-conditional/03-distribute.ts": {
+		"types": [
+			{
+				"line": 3,
+				"col": 5,
+				"text": "Each: { value: string; } | { value: number; }"
+			},
+			{
+				"line": 4,
+				"col": 5,
+				"text": "Whole: { value: string | number; }"
+			}
+		],
+		"errors": []
+	},
+	"types/05-template/01-combine.ts": {
+		"types": [
+			{
+				"line": 3,
+				"col": 5,
+				"text": "Rule: 'margin-bottom' | 'margin-top' | 'padding-bottom' | 'padding-top'"
+			}
+		],
+		"errors": [
+			{
+				"line": 7,
+				"start": 6,
+				"end": 10,
+				"code": 2322,
+				"message": "Type '\"3178c6\"' is not assignable to type '`#${string}`'."
+			}
+		]
+	},
+	"types/05-template/02-parse.ts": {
+		"types": [
+			{
+				"line": 7,
+				"col": 5,
+				"text": "P: 'order' | 'shop'"
+			}
+		],
+		"errors": [
+			{
+				"line": 15,
+				"start": 19,
+				"end": 21,
+				"code": 2741,
+				"message": "Property 'id' is missing in type '{}' but required in type 'Record<\"id\", string>'."
+			}
+		]
+	},
+	"types/06-recursive/01-json.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 6,
+				"start": 6,
+				"end": 9,
+				"code": 2322,
+				"message": "Type '{ created: Date; }' is not assignable to type 'Json'.\n  Types of property 'created' are incompatible.\n    Type 'Date' is not assignable to type 'Json | undefined'.\n      Type 'Date' is not assignable to type '{ [key: string]: Json; }'.\n        Index signature for type 'string' is missing in type 'Date'."
+			}
+		]
+	},
+	"types/06-recursive/02-deep.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 8,
+				"start": 11,
+				"end": 15,
+				"code": 2540,
+				"message": "Cannot assign to 'name' because it is a read-only property."
+			},
+			{
+				"line": 9,
+				"start": 16,
+				"end": 20,
+				"code": 2339,
+				"message": "Property 'push' does not exist on type 'readonly string[]'."
+			}
+		]
+	},
+	"types/07-testing/01-equal.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 8,
+				"start": 9,
+				"end": 41,
+				"code": 2344,
+				"message": "Type 'false' does not satisfy the constraint 'true'."
+			}
+		]
+	},
+	"types/07-testing/02-expect-error.ts": {
+		"types": [],
+		"errors": [
+			{
+				"line": 5,
+				"start": 0,
+				"end": 41,
+				"code": 2578,
+				"message": "Unused '@ts-expect-error' directive."
+			}
+		]
+	},
+	"whats-new/60/01-temporal.ts": {
+		"types": [
+			{
+				"line": 4,
+				"col": 6,
+				"text": "left: Duration"
+			}
+		],
+		"errors": []
+	},
+	"whats-new/60/02-this-less.ts": {
+		"types": [
+			{
+				"line": 6,
+				"col": 10,
+				"text": "value: number"
+			}
+		],
+		"errors": []
+	},
+	"whats-new/71/01-builtins.ts": {
+		"types": [
+			{
+				"line": 1,
+				"col": 6,
+				"text": "both: number[]"
+			},
+			{
+				"line": 3,
+				"col": 6,
+				"text": "pages: string[]"
+			},
+			{
+				"line": 6,
+				"col": 6,
+				"text": "visits: number"
+			}
+		],
+		"errors": []
+	},
+	"whats-new/71/02-keyed.ts": {
+		"types": [
+			{
+				"line": 7,
+				"col": 5,
+				"text": "posts: string[]"
+			}
+		],
+		"errors": []
+	}
+}

@@ -1,0 +1,13 @@
+// @title Point package.json at your types
+// @note `types` goes first in each entry, because the first match wins.
+{
+  "name": "blueprint",
+  "type": "module",
+  "files": ["dist"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  }
+}

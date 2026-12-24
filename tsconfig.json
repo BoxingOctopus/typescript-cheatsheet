@@ -1,0 +1,11 @@
+{
+	"extends": "$app/tsconfig",
+	"include": ["src", "scripts", "vite", "*"],
+	"exclude": ["src/service-worker", "samples"],
+	"compilerOptions": {
+		"strict": true,
+		"noUncheckedIndexedAccess": true,
+		"allowImportingTsExtensions": true
+	},
+	"contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }]
+}
