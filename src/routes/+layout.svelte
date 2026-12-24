@@ -49,7 +49,8 @@
 		<main>{@render children()}</main>
 
 		<Footer class="mt-20 rounded-none border-t border-rule bg-transparent px-0 py-5 text-sm text-muted shadow-none md:block md:px-0 md:py-5 dark:bg-transparent">
-			A <a href="https://boxingoctop.us" target="_blank" rel="noopener" class={link}>Boxing Octopus Creative</a> Project.
+			<a href="https://boxingoctop.us" target="_blank" rel="noopener" class={link}>A Boxing Octopus Creative Project</a>
+			<span class="mx-1.5" aria-hidden="true">|</span>
 			© {year} Boxing Octopus Creative. All rights reserved.
 			<span class="mx-1.5" aria-hidden="true">|</span>
 			An unofficial reference, not affiliated with Microsoft. The TypeScript logo belongs to Microsoft. For the full story, read the

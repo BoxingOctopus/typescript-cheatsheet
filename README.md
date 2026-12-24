@@ -58,4 +58,4 @@ Import the repo in Vercel. It detects SvelteKit and needs no settings. Canonical
 
 ---
 
-A [Boxing Octopus Creative](https://boxingoctop.us) Project. Unofficial, and not affiliated with Microsoft. The TypeScript logo belongs to Microsoft and is used under its [branding guidelines](https://www.typescriptlang.org/branding/).
+[A Boxing Octopus Creative Project](https://boxingoctop.us). Unofficial, and not affiliated with Microsoft. The TypeScript logo belongs to Microsoft and is used under its [branding guidelines](https://www.typescriptlang.org/branding/).
