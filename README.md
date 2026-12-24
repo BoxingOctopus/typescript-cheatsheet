@@ -56,6 +56,10 @@ The **Erase types** button is real too: `vite/samples.ts` runs each sample throu
 
 Import the repo in Vercel. It detects SvelteKit and needs no settings. Canonical URLs and the sitemap use the production domain; set `SITE_URL` to use another one.
 
----
+## License
 
-[A Boxing Octopus Creative Project](https://boxingoctop.us). Unofficial, and not affiliated with Microsoft. The TypeScript logo belongs to Microsoft and is used under its [branding guidelines](https://www.typescriptlang.org/branding/).
+[![Creative Commons BY-NC-SA 4.0](static/cc-by-nc-sa.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+[A Boxing Octopus Creative Project](https://boxingoctop.us), licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The full text is in [LICENSE](LICENSE).
+
+The TypeScript logo belongs to Microsoft and isn't covered by that license. It's used under Microsoft's [branding guidelines](https://www.typescriptlang.org/branding/). This site is unofficial and not affiliated with Microsoft.

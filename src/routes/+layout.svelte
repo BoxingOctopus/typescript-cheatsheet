@@ -1,7 +1,6 @@
 <script lang="ts">
 	import '../app.css';
 	import { page } from '$app/state';
-	import { onMount } from 'svelte';
 	import { Button, Dropdown, DropdownItem, Footer, NavBrand, Navbar, ThemeProvider } from 'flowbite-svelte';
 	import { Menu, X } from '@lucide/svelte';
 	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
@@ -11,10 +10,7 @@
 	let { children } = $props();
 	let menuOpen = $state(false);
 
-	// Prerendered with the build year, then corrected in the browser so it's always the current year.
-	let year = $state(new Date().getFullYear());
-	onMount(() => (year = new Date().getFullYear()));
-
+	const license = 'https://creativecommons.org/licenses/by-nc-sa/4.0/';
 	const link = 'text-accent underline underline-offset-2';
 </script>
 
@@ -49,12 +45,21 @@
 		<main>{@render children()}</main>
 
 		<Footer class="mt-20 rounded-none border-t border-rule bg-transparent px-0 py-5 text-sm text-muted shadow-none md:block md:px-0 md:py-5 dark:bg-transparent">
-			<a href="https://boxingoctop.us" target="_blank" rel="noopener" class={link}>A Boxing Octopus Creative Project</a>
-			<span class="mx-1.5" aria-hidden="true">|</span>
-			© {year} Boxing Octopus Creative. All rights reserved.
-			<span class="mx-1.5" aria-hidden="true">|</span>
-			An unofficial reference, not affiliated with Microsoft. The TypeScript logo belongs to Microsoft. For the full story, read the
-			<a href="https://www.typescriptlang.org/docs/" target="_blank" rel="noopener" class={link}>TypeScript docs</a>.
+			<div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+				<a href={license} target="_blank" rel="license noopener" class="shrink-0">
+					<img src="/cc-by-nc-sa.svg" alt="Creative Commons BY-NC-SA 4.0" width="120" height="42" />
+				</a>
+				<div class="grid min-w-0 flex-1 basis-72 gap-1">
+					<p class="max-w-none">
+						<a href="https://boxingoctop.us" target="_blank" rel="noopener" class={link}>A Boxing Octopus Creative Project</a>, licensed under
+						<a href={license} target="_blank" rel="license noopener" class={link}>CC BY-NC-SA 4.0</a>.
+					</p>
+					<p class="max-w-none">
+						An unofficial reference, not affiliated with Microsoft. The TypeScript logo belongs to Microsoft and isn’t covered by the license.
+						For the full story, read the <a href="https://www.typescriptlang.org/docs/" target="_blank" rel="noopener" class={link}>TypeScript docs</a>.
+					</p>
+				</div>
+			</div>
 		</Footer>
 	</div>
 </ThemeProvider>
