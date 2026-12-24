@@ -11,7 +11,6 @@
 	let menuOpen = $state(false);
 
 	const license = 'https://creativecommons.org/licenses/by-nc-sa/4.0/';
-	const mit = 'https://github.com/BoxingOctopus/typescript-cheatsheet/blob/main/LICENSE-MIT';
 	const link = 'text-accent underline underline-offset-2';
 </script>
 
@@ -54,7 +53,7 @@
 					<p class="max-w-none">
 						<a href="https://boxingoctop.us" target="_blank" rel="noopener" class={link}>A Boxing Octopus Creative Project</a>, licensed under
 						<a href={license} target="_blank" rel="license noopener" class={link}>CC BY-NC-SA 4.0</a>.
-						Code samples: <a href={mit} target="_blank" rel="noopener" class={link}>MIT</a>.
+						Code samples: <a href="/LICENSE-MIT.txt" target="_blank" class={link}>MIT</a>.
 					</p>
 					<p class="max-w-none">
 						An unofficial reference, not affiliated with Microsoft. The TypeScript logo belongs to Microsoft and isn’t covered by either license.
