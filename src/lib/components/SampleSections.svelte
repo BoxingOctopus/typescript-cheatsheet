@@ -37,23 +37,25 @@
 
 <StickyBar bind:query {placeholder} links={sections} count={words.length ? `${count} of ${samples.length} ${noun}` : `${samples.length} ${noun}`} />
 
-{#each visible as s (s.id)}
-	<section id={s.id}>
-		<h2 class="dimension">{s.title}</h2>
-		{#if s.intro}<p class="intro">{@html s.intro}</p>{/if}
-		{#if s.extra}{@render extra?.(s.id)}{/if}
-		{#if s.samples.length}
-			<div class="cards">
-				{#each s.samples as sample (sample.id)}
-					{#if errors}
-						<CodeCard {sample} id="ts{sample.name}" badge="TS{sample.name}" />
-					{:else}
-						<CodeCard {sample} />
-					{/if}
-				{/each}
-			</div>
-		{/if}
-	</section>
-{:else}
-	<p class="empty">Nothing on this page matches “{query}”. Try a shorter word, or an error code like 2345 on the Error Decoder page.</p>
-{/each}
+<div class="wrap">
+	{#each visible as s (s.id)}
+		<section class="section" id={s.id}>
+			<h2 class="dimension">{s.title}</h2>
+			{#if s.intro}<p class="intro">{@html s.intro}</p>{/if}
+			{#if s.extra}{@render extra?.(s.id)}{/if}
+			{#if s.samples.length}
+				<div class="cards">
+					{#each s.samples as sample (sample.id)}
+						{#if errors}
+							<CodeCard {sample} id="ts{sample.name}" badge="TS{sample.name}" />
+						{:else}
+							<CodeCard {sample} />
+						{/if}
+					{/each}
+				</div>
+			{/if}
+		</section>
+	{:else}
+		<p class="empty">Nothing on this page matches “{query}”. Try a shorter word, or an error code like 2345 on the Error Decoder page.</p>
+	{/each}
+</div>

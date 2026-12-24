@@ -1,66 +1,42 @@
 <script lang="ts">
 	import '../app.css';
-	import { page } from '$app/state';
-	import { Button, Dropdown, DropdownItem, Footer, NavBrand, Navbar, ThemeProvider } from 'flowbite-svelte';
-	import { Menu, X } from '@lucide/svelte';
-	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
+	import { ThemeProvider } from 'flowbite-svelte';
+	import SiteHeader from '#lib/components/SiteHeader.svelte';
 	import { theme } from '#lib/flowbite-theme.ts';
-	import { pages } from '#lib/site.ts';
+	import { pages, siteName } from '#lib/site.ts';
 
 	let { children } = $props();
-	let menuOpen = $state(false);
 
-	const license = 'https://creativecommons.org/licenses/by-nc-sa/4.0/';
-	const link = 'text-accent underline underline-offset-2';
+	const links = pages.slice(1).map((p) => ({ href: p.path, label: p.label }));
 </script>
 
 <ThemeProvider {theme}>
-	<div class="wrap">
-		<Navbar fluid class="bg-transparent px-0 py-3 sm:px-0 dark:bg-transparent" aria-label="Site">
-			<NavBrand href="/" class="gap-2.5 text-fg no-underline">
-				<img src="/favicon.svg" alt="" width="26" height="26" />
-				<span class="font-display text-[18px] font-semibold">TypeScript Cheat Sheet</span>
-			</NavBrand>
-			<div class="flex items-center gap-1">
-				<div class="mr-2 hidden gap-1 lg:flex">
-					{#each pages.slice(1) as p (p.path)}
-						{const here = $derived(page.url.pathname === p.path)}
-						<a href={p.path} aria-current={here ? 'page' : undefined} class="border-b-2 px-2.5 py-1 text-[15px] font-medium no-underline hover:border-rule {here ? 'border-accent text-accent' : 'border-transparent text-fg'}">{p.label}</a>
-					{/each}
-				</div>
-				<ThemeToggle />
-				<div class="lg:hidden">
-					<Button color="alternative" size="xs" class="rounded-sm p-2" aria-label="Menu" title="Menu" aria-haspopup="menu" aria-expanded={menuOpen}>
-						{#if menuOpen}<X size={18} aria-hidden="true" />{:else}<Menu size={18} aria-hidden="true" />{/if}
-					</Button>
-					<Dropdown bind:isOpen={menuOpen} simple placement="bottom-end" activeUrl={page.url.pathname} class="z-50 w-56">
-						{#each pages as p (p.path)}
-							<DropdownItem href={p.path} classes={{ active: 'font-semibold' }} onclick={() => (menuOpen = false)}>{p.label}</DropdownItem>
-						{/each}
-					</Dropdown>
-				</div>
-			</div>
-		</Navbar>
+	<div class="site">
+		<a class="skip-link" href="#main">Skip to content</a>
 
-		<main>{@render children()}</main>
+		<SiteHeader name={siteName} {links}>
+			{#snippet mark()}<img src="/favicon.svg" alt="" width="26" height="26" />{/snippet}
+		</SiteHeader>
 
-		<Footer class="mt-20 rounded-none border-t border-rule bg-transparent px-0 py-5 text-sm text-muted shadow-none md:block md:px-0 md:py-5 dark:bg-transparent">
-			<div class="flex flex-wrap items-center gap-x-5 gap-y-3">
-				<a href={license} target="_blank" rel="license noopener" class="shrink-0">
-					<img src="/cc-by-nc-sa.svg" alt="Creative Commons BY-NC-SA 4.0" width="120" height="42" />
-				</a>
-				<div class="grid min-w-0 flex-1 basis-72 gap-1">
-					<p class="max-w-none">
-						<a href="https://boxingoctop.us" target="_blank" rel="noopener" class={link}>A Boxing Octopus Creative Project</a>, licensed under
-						<a href={license} target="_blank" rel="license noopener" class={link}>CC BY-NC-SA 4.0</a>.
-						Code samples: <a href="/LICENSE-MIT.txt" target="_blank" class={link}>MIT</a>.
-					</p>
-					<p class="max-w-none">
-						An unofficial reference, not affiliated with Microsoft. The TypeScript logo belongs to Microsoft and isn’t covered by either license.
-						For the full story, read the <a href="https://www.typescriptlang.org/docs/" target="_blank" rel="noopener" class={link}>TypeScript docs</a>.
+		<main id="main">{@render children()}</main>
+
+		<footer class="site-footer">
+			<div class="wrap">
+				<div>
+					<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener">
+						<img src="/cc-by-nc-sa.svg" alt="CC BY-NC-SA 4.0" width="100" height="35" />
+					</a>
+					<p>
+						<a href="https://boxingoctop.us" target="_blank" rel="noopener">A Boxing Octopus Creative Project</a>.
+						Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a>, except for the TypeScript logo.
+						Code samples: <a href="/LICENSE-MIT.txt" target="_blank" rel="noopener">MIT</a>.
 					</p>
 				</div>
+				<p class="trademark">
+					Unofficial, and not affiliated with or endorsed by Microsoft. The TypeScript logo belongs to Microsoft.
+					For the full story, read the <a href="https://www.typescriptlang.org/docs/" target="_blank" rel="noopener">TypeScript docs</a>.
+				</p>
 			</div>
-		</Footer>
+		</footer>
 	</div>
 </ThemeProvider>
