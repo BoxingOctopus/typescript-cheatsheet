@@ -1,10 +1,17 @@
 <script lang="ts">
-	import { Button } from 'flowbite-svelte';
+	// Code with Copy and, where it makes sense, Erase types. `heading` replaces the language name in the bar.
+	import type { Snippet } from 'svelte';
 	import { Check, Copy, Eraser, Undo2 } from '@lucide/svelte';
 	import { copyText } from '#lib/copy.ts';
 	import type { Sample } from '#lib/sample.ts';
 
-	let { sample, showTypes = false }: { sample: Sample; showTypes?: boolean } = $props();
+	interface Props {
+		sample: Sample;
+		showTypes?: boolean;
+		id?: string;
+		heading?: Snippet;
+	}
+	let { sample, showTypes = false, id, heading }: Props = $props();
 
 	let pre: HTMLPreElement;
 	let width = $state(0);
@@ -22,30 +29,29 @@
 	}
 </script>
 
-<div class={['min-w-0 overflow-hidden rounded-sm border border-rule bg-code', { erased, 'show-types': showTypes || preview }]}>
-	<div class="flex items-center justify-between gap-2 border-b border-rule py-1.5 pr-1.5 pl-3.5 text-[13px] text-muted">
-		<span>{erased ? 'JavaScript' : sample.lang}</span>
-		<div class="flex gap-1.5">
+<article {id} class={['card', { wide: sample.wide, erased, 'show-types': showTypes || preview }]}>
+	<div class="card-head">
+		{#if heading}{@render heading()}{:else}<span class="file">{erased ? 'JavaScript' : sample.lang}</span>{/if}
+		<div class="actions">
 			{#if canErase}
-				<Button
-					color="alternative"
-					size="xs"
-					class="gap-1.5 rounded-sm px-2.5 py-1"
+				<button
+					type="button"
+					class="copy"
 					aria-pressed={erased}
 					onclick={() => (erased = !erased)}
 					onpointerenter={() => (preview = true)}
 					onpointerleave={() => (preview = false)}
 				>
-					{#if erased}<Undo2 size={14} aria-hidden="true" /> Restore types{:else}<Eraser size={14} aria-hidden="true" /> Erase types{/if}
-				</Button>
-			{:else if sample.erase === 'emits'}
-				<span class="self-center pr-1.5">Needs compiling, can’t be erased</span>
+					{#if erased}<Undo2 size={15} aria-hidden="true" /> Restore types{:else}<Eraser size={15} aria-hidden="true" /> Erase types{/if}
+				</button>
 			{/if}
-			<Button color="alternative" size="xs" class="gap-1.5 rounded-sm px-2.5 py-1" onclick={copy} aria-live="polite">
-				{#if copied}<Check size={14} aria-hidden="true" /> Copied{:else}<Copy size={14} aria-hidden="true" /> Copy{/if}
-			</Button>
+			<button type="button" class="copy" onclick={copy} aria-live="polite">
+				{#if copied}<Check size={15} aria-hidden="true" /> Copied{:else}<Copy size={15} aria-hidden="true" /> Copy{/if}
+			</button>
 		</div>
 	</div>
+	{#if heading && sample.note}<p class="card-note">{@html sample.note}</p>{/if}
+	{#if sample.erase === 'emits'}<p class="card-note">Needs compiling, so its types can’t just be erased.</p>{/if}
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex (keyboard users need to scroll long lines) -->
 	<pre bind:this={pre} bind:clientWidth={width} class="code" style:--code-w={width ? `${width}px` : undefined} tabindex="0"><code>{@html sample.html}{#if erased && sample.erase === 'all'}<span class="line k-comment">// Nothing left. It was all types.</span>{/if}</code></pre>
-</div>
+</article>

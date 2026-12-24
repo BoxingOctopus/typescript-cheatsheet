@@ -1,6 +1,8 @@
 /* Tailwind CSS v4 + Flowbite Svelte, drawn as a technical drawing: blue ink on drafting film
    in light mode, a real blueprint in dark mode. Errors are the reviewer's red pencil. */
 @import 'tailwindcss';
+/* The layout every cheat sheet site shares. In a layer, so Flowbite's utility classes override it. */
+@import './skeleton.css' layer(components);
 @source '../node_modules/flowbite-svelte/dist';
 
 @import '@fontsource/barlow/latin-400.css';
@@ -70,6 +72,18 @@
 }
 
 :root {
+	/* Shape and type, read by skeleton.css. The colours it reads are below. */
+	--radius: 4px;
+	--h1-font: 700 clamp(40px, 6.4vw, 68px)/0.98 var(--font-display);
+	--h1-track: -0.015em;
+	--h2-font: 700 28px/1.15 var(--font-display);
+	--brand-font: 700 18px/1 var(--font-display);
+	--focus: var(--accent);
+	--slab: var(--code-bg);
+	--slab-fg: var(--fg);
+	--warn: var(--red);
+	--warn-bg: var(--red-bg);
+
 	--bg: #f1f5fa;
 	--surface: #fbfdff;
 	--fg: #102a48;
@@ -115,13 +129,8 @@
 	body {
 		background: var(--bg); color: var(--fg);
 		font-family: var(--font-sans); font-size: 16px; line-height: 1.55;
-		padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
-		padding-bottom: 48px;
 	}
 	h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
-	h1 { font-weight: 700; font-size: clamp(40px, 6.4vw, 68px); line-height: 0.98; letter-spacing: -0.015em; }
-	h2 { font-weight: 700; font-size: 28px; line-height: 1.15; }
-	h3 { font-weight: 600; font-size: 19px; line-height: 1.25; }
 	p { max-width: 70ch; }
 	a { color: var(--accent); text-underline-offset: 3px; }
 	a:not([class]) { text-decoration: underline; }
@@ -129,47 +138,40 @@
 	/* Code should look like what you type: no joined-up === or =>. */
 	code, kbd, pre, svg text { font-variant-ligatures: none; }
 	:not(pre) > code { font-size: 0.86em; background: var(--code-bg); padding: 1px 5px; border-radius: 2px; overflow-wrap: anywhere; }
-	:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 	@media (prefers-reduced-motion: reduce) {
 		*, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 	}
 }
 
 @layer components {
-	.wrap { max-width: 1160px; margin: 0 auto; }
 	.lede { color: var(--muted); font-size: 18px; max-width: 58ch; }
 	.sheet-grid { background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; }
 
-	/* Search and section links stick together (components/StickyBar.svelte). */
-	.sticky-bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--rule); padding-top: env(safe-area-inset-top, 0px); }
-	.toc { display: flex; flex-wrap: wrap; gap: 6px; padding-block: 10px; }
-	@media (max-width: 640px) {
-		.sticky-bar .toc { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
-	}
-
-	section { padding-top: 52px; display: grid; gap: 18px; scroll-margin-top: calc(var(--sticky-h, 110px) - 24px); }
-	section > * { min-width: 0; }
 	.intro { color: var(--muted); }
 	/* A dimension line: the rule after each section heading ends in a tick, as on a drawing. */
 	.dimension { display: flex; align-items: center; gap: 16px; }
 	.dimension::after { content: ''; flex: 1; height: 11px; border-inline: 1px solid var(--accent); background: linear-gradient(var(--accent), var(--accent)) center / 100% 1px no-repeat; opacity: 0.55; }
 
-	.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr)); gap: 32px 28px; align-items: start; }
-	.cards > * { min-width: 0; }
-	/* An odd card at the end takes the whole row instead of leaving a hole. */
-	.cards > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 	.empty { color: var(--muted); padding-block: 40px; }
 
+	.card[id] { scroll-margin-top: calc(var(--sticky-h, 110px) + 16px); }
+	/* The line under a card's title. */
+	.card-note { padding: 0 16px 14px; font-size: 15px; color: var(--muted); }
+	/* Two or three buttons share the head, so they drop below a long title on a phone. */
+	.card-head .title { flex: 1 1 240px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; min-width: 0; }
+	.card-head .title h3 { margin-right: 0; }
+	.card-head .actions { flex: none; display: flex; flex-wrap: wrap; gap: 6px; }
+	@media (max-width: 640px) { .card-head { flex-wrap: wrap; } .card-head .actions { margin-bottom: 4px; } }
+
 	/* Code: built by vite/samples.ts */
-	.code { margin: 0; overflow-x: auto; padding: 12px 0 14px; font-size: 13px; line-height: 1.65; tab-size: 2; }
-	@media (max-width: 640px) { .code { font-size: 12px; } }
+	.code { padding: 12px 0 14px; tab-size: 2; }
 	.code code { display: block; width: max-content; min-width: 100%; }
-	.code .line { display: block; padding-inline: 14px; white-space: pre; }
+	.code .line { display: block; padding-inline: 16px; white-space: pre; }
 	.code i { font-style: normal; }
 	.code .bad { text-decoration: underline wavy var(--red); text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-skip-ink: none; }
 	/* What the compiler says: the type of the thing above, or the error for the line above.
 	   Sticky and sized to the block, so a long message wraps instead of widening the code. */
-	.code .hint, .code .problem { display: block; position: sticky; left: 0; width: var(--code-w, 100%); padding-inline: 14px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; line-height: 1.5; }
+	.code .hint, .code .problem { display: block; position: sticky; left: 0; width: var(--code-w, 100%); padding-inline: 16px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12.5px; line-height: 1.5; }
 	.code .hint b { display: block; width: fit-content; max-width: calc(100% - min(var(--col) * 1ch, 40%)); margin: 0 0 5px min(calc(var(--col) * 1.083ch), 40%); padding: 2px 8px; font-weight: 400; color: var(--accent); border: 1px solid var(--rule); border-left: 2px solid var(--accent); background: var(--surface); }
 	.code .problem { margin: 1px 0 6px; padding-block: 3px; color: var(--red); background: var(--red-bg); }
 	.code .problem b, .code .problem a { font-weight: 600; margin-right: 4px; color: inherit; }

@@ -21,33 +21,35 @@
 	<div class="cards">{#each inSection(id) as sample (sample.id)}<CodeCard {sample} />{/each}</div>
 {/snippet}
 
-<section id="setup" class="pt-4">
-	<h2 class="dimension">Which setup?</h2>
-	<ModuleChoice />
-	{@render cards('recipes')}
-</section>
+<div class="wrap">
+	<section class="section" id="setup">
+		<h2 class="dimension">Which setup?</h2>
+		<ModuleChoice />
+		{@render cards('recipes')}
+	</section>
 
-<section id="strictness">
-	<h2 class="dimension">Strictness</h2>
-	<p class="intro">Every sample on this site is checked with the defaults, plus <code>noUncheckedIndexedAccess</code> and <code>exactOptionalPropertyTypes</code>.</p>
-	<DataTable heads={['Option', 'What it does', 'By default']} rows={strictness.map(([name, ...rest]) => [code(name), ...rest])} />
-</section>
+	<section class="section" id="strictness">
+		<h2 class="dimension">Strictness</h2>
+		<p class="intro">Every sample on this site is checked with the defaults, plus <code>noUncheckedIndexedAccess</code> and <code>exactOptionalPropertyTypes</code>.</p>
+		<DataTable heads={['Option', 'What it does', 'By default']} rows={strictness.map(([name, ...rest]) => [code(name), ...rest])} />
+	</section>
 
-<section id="commands">
-	<h2 class="dimension">Command line</h2>
-	<DataTable heads={['Command', 'What it does']} rows={commands.map(([name, what]) => [code(name), what])} />
-	<Alert color="gray" role="note" class="rounded-sm border-l-4 border-accent bg-surface text-[15px] text-fg dark:bg-surface dark:text-fg">
-		Vite, esbuild and Node all remove types without checking them. If nothing in CI runs <code>tsc</code>, nothing checks your types.
-	</Alert>
-</section>
+	<section class="section" id="commands">
+		<h2 class="dimension">Command line</h2>
+		<DataTable heads={['Command', 'What it does']} rows={commands.map(([name, what]) => [code(name), what])} />
+		<Alert color="gray" role="note" class="rounded-sm border-l-4 border-accent bg-surface text-[15px] text-fg dark:bg-surface dark:text-fg">
+			Vite, esbuild and Node all remove types without checking them. If nothing in CI runs <code>tsc</code>, nothing checks your types.
+		</Alert>
+	</section>
 
-<section id="monorepo">
-	<h2 class="dimension">Monorepos</h2>
-	<References />
-	{@render cards('refs')}
-</section>
+	<section class="section" id="monorepo">
+		<h2 class="dimension">Monorepos</h2>
+		<References />
+		{@render cards('refs')}
+	</section>
 
-<section id="publish">
-	<h2 class="dimension">package.json</h2>
-	{@render cards('publish')}
-</section>
+	<section class="section" id="publish">
+		<h2 class="dimension">package.json</h2>
+		{@render cards('publish')}
+	</section>
+</div>

@@ -26,7 +26,7 @@ declare class Point { constructor(x: number, y: number) }`;
 
 {#snippet extra(id: string)}
 	{#if id === 'utility'}
-		<pre class="code rounded-sm border border-rule bg-code px-3.5"><code>{declarations}</code></pre>
+		<pre class="code rounded-sm border border-rule px-4"><code>{declarations}</code></pre>
 		<DataTable heads={['Helper', 'What it does', 'Example', 'Gives you']} {rows} />
 	{:else if id === 'mapped'}<Mapped />
 	{:else if id === 'conditional'}<Distribute />{/if}
