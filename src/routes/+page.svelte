@@ -35,7 +35,7 @@
 	</header>
 </div>
 
-<SampleSections {samples} sections={cheatsheet} placeholder="Filter, e.g. readonly, keyof, catch…" {extra} />
+<SampleSections {samples} sections={cheatsheet} placeholder="Filter, e.g. readonly, keyof, catch…" {extra} home />
 
 {#snippet extra(id: string)}
 	{#if id === 'basics'}<Pipeline /><TypeTower />
